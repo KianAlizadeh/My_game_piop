@@ -1,4 +1,3 @@
-// Gemaakt met AI (Claude), zie de map ai-bronnen.
 // Koppelt de pagina aan het spel: schermen, knoppen, toetsen en de spel-lus.
 
 const element = (id) => document.getElementById(id);

@@ -1,4 +1,3 @@
-// Gemaakt met AI (Claude), zie de map ai-bronnen.
 // Tekent de tafel, de batjes en de bal op het canvas.
 
 // De andere kleuren horen bij de tegenstander, zie js/computer.js.

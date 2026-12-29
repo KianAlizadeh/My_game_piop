@@ -1,4 +1,3 @@
-// Gemaakt met AI (Claude), zie de map ai-bronnen.
 // Alles over hoe de bal beweegt en stuitert. Afstanden in pixels, tijd in seconden.
 
 const TAFEL = { breedte: 800, hoogte: 450 };

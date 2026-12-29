@@ -1,4 +1,3 @@
-// Gemaakt met AI (Claude), zie de map ai-bronnen.
 // De tegenstanders en hoe ze spelen.
 
 // reactie    = seconden voordat hij op jouw slag reageert

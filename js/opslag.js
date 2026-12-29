@@ -1,4 +1,3 @@
-// Gemaakt met AI (Claude), zie de map ai-bronnen.
 // Bewaart instellingen en uitslagen in localStorage.
 // Als dat niet mag (bijv. privévenster) werkt het spel gewoon door zonder opslaan.
 

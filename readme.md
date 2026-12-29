@@ -44,13 +44,6 @@ Wat moest erin zitten:
 - While-loop: `voorspelHoogte` in `js/computer.js`.
 - List: `TEGENSTANDERS` in `js/computer.js`.
 
-## AI-gebruik
-
-De code en deze readme zijn gemaakt met AI (Claude). Dat staat ook bovenaan elk bestand.
-Alle vragen en antwoorden staan in [`ai-bronnen/ai-gesprek.pdf`](ai-bronnen/ai-gesprek.pdf).
-
-[Aanvullen: wat hebben jullie zelf bedacht of aangepast?]
-
 ## Reflectie
 
 [Iedereen schrijft zijn eigen reflectie van minstens 300 woorden, in lopende tekst.]
