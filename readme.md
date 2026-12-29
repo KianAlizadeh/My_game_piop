@@ -26,7 +26,8 @@ en kiest zelf of je tot 5, 11 of 21 punten speelt.
 
 - De regels van tafeltennis: om de twee punten wisselen van opslag en winnen met twee punten verschil.
 - Effect: beweeg je batje tijdens het raken en de bal vliegt met een bocht.
-- Opa Henk houdt geen rekening met effect. Trainer Ria mikt op de hoek waar je niet staat.
+- The Goldfish houdt geen rekening met effect. The Stockfish mikt op de hoek waar je niet staat.
+- Elke tegenstander heeft eigen kleuren. The Stockfish is ook een schaakprogramma, dus zijn tafel is een schaakbord.
 - De laatste tien uitslagen worden bewaard in de browser.
 
 ## De code
@@ -45,7 +46,7 @@ en kiest zelf of je tot 5, 11 of 21 punten speelt.
 **Waar staan de verplichte onderdelen?**
 
 - Functies: in elk bestand, bijvoorbeeld `bepaalWinnaar`, `voorspelHoogte` en `slaBal`.
-- For-loop: `zoekTegenstander` in `js/computer.js`, en het net en het balspoor in `js/tekenen.js`.
+- For-loop: `zoekTegenstander` in `js/computer.js`, en het net, het schaakbord en het balspoor in `js/tekenen.js`.
 - While-loop: `voorspelHoogte` in `js/computer.js` speelt de baan van de bal alvast af tot hij bij het batje is.
 - List: `TEGENSTANDERS` in `js/computer.js`, het balspoor in `js/spel.js` en de uitslagen in `js/opslag.js`.
 
