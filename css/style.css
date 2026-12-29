@@ -1,0 +1,164 @@
+:root {
+  /* vloer en accent worden door js/tekenen.js aangepast per tegenstander */
+  --vloer: #ffcf33;
+  --accent: #b93a08;
+  --papier: #ffffff;
+  --inkt: #111111;
+  --grijs: #4d4d4d;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--vloer);
+  color: var(--inkt);
+  font: 17px/1.5 Verdana, Geneva, sans-serif;
+}
+
+/* De titel is een gekleurde balk over de volle breedte van het vel */
+h1 {
+  margin: -32px -36px 22px;
+  padding: 16px 36px;
+  border-bottom: 4px solid var(--inkt);
+  background: var(--accent);
+  color: #fff;
+  font: 2.5rem/1.2 Impact, "Arial Narrow", sans-serif;
+  letter-spacing: .02em;
+}
+h2 { margin: 1.4rem 0 .4rem; font-size: 1.15rem; }
+
+/* Menu, uitleg en uitslagen */
+.scherm {
+  max-width: 620px;
+  margin: 28px auto;
+  padding: 32px 36px;
+  background: var(--papier);
+  border: 4px solid var(--inkt);
+}
+
+#instellingen > label:first-child { display: block; font-weight: bold; }
+
+input[type="text"] {
+  width: 100%;
+  max-width: 260px;
+  padding: 8px 10px;
+  border: 2px solid var(--grijs);
+  background: #fff;
+  font: inherit;
+}
+
+fieldset { margin: 1.3rem 0 0; padding: 0; border: 0; }
+legend { padding: 0 0 .3rem; font-weight: bold; }
+
+input[type="radio"], input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.tegenstander {
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  gap: 0 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--inkt);
+  cursor: pointer;
+}
+.tegenstander:first-child { border-top: 1px solid var(--inkt); }
+.tegenstander:hover { background: #eeeeee; }
+.tegenstander:has(:checked) { background: var(--vloer); }
+.niveau { font-size: .9rem; }
+
+.rij { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.rij label, .vinkje { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.vinkje { margin-top: 1.3rem; }
+
+.knoppen { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.6rem; }
+
+button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 2px solid var(--inkt);
+  border-radius: 0;
+  background: #fff;
+  color: var(--inkt);
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { background: var(--inkt); color: #fff; }
+.hoofdknop { background: var(--accent); color: #fff; font-weight: bold; }
+.hoofdknop:hover { background: var(--inkt); }
+
+:focus-visible { outline: 3px solid #0057ff; outline-offset: 2px; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--inkt); text-align: left; vertical-align: top; }
+kbd { padding: 1px 6px; border: 1px solid var(--grijs); background: #fff; font: inherit; font-size: .9em; }
+#uitslagen { max-width: 720px; }
+#uitslagen-tabel { margin-top: 1rem; }
+
+/* De wedstrijd. De breedte hangt ook van de schermhoogte af,
+   zodat je nooit hoeft te scrollen tijdens het spelen. */
+#wedstrijd {
+  width: min(960px, 100% - 24px, (100vh - 170px) * 16 / 9);
+  min-width: 280px;
+  min-height: 100vh;
+  touch-action: none;
+  margin: 0 auto;
+  padding-top: 12px;
+}
+
+.scorebord { display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 12px; }
+.naam { flex: 1; min-width: 0; font-weight: bold; overflow-wrap: anywhere; }
+#naam-speler { padding-right: 8px; text-align: right; }
+#naam-computer { padding-left: 8px; }
+
+/* Omklapkaartjes, zoals op een echt telbord */
+.kaart {
+  position: relative;
+  width: 72px;
+  border: 2px solid var(--inkt);
+  background: var(--inkt);
+  color: #fff;
+  font: 46px/64px Impact, Arial, sans-serif;
+  text-align: center;
+}
+.kaart::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1px solid rgb(255 255 255 / .3);
+}
+
+.tafel { position: relative; }
+#canvas { display: block; width: 100%; aspect-ratio: 16 / 9; touch-action: none; }
+#canvas:focus-visible { outline: none; }
+
+#venster {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(20 30 38 / .55);
+}
+.venster-inhoud { max-width: 94%; padding: 18px 26px 22px; border: 4px solid var(--inkt); background: var(--papier); }
+.venster-inhoud h2 { margin: 0; font-size: 1.5rem; }
+.venster-inhoud p { margin: .2rem 0 0; }
+.venster-inhoud .knoppen { margin-top: 1rem; }
+
+.onderbalk { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 60px; }
+
+@media (max-width: 560px) {
+  .scherm { margin: 0; padding: 22px 16px; }
+  h1 { margin: -22px -16px 18px; padding: 12px 16px; font-size: 2rem; }
+  .kaart { width: 52px; font-size: 32px; line-height: 46px; }
+  /* Op een klein scherm is de tafel te laag voor het venster. */
+  #venster { position: fixed; }
+  #uitslagen-tabel { font-size: .85rem; }
+}
