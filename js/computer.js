@@ -9,19 +9,19 @@ const TEGENSTANDERS = [
   {
     id: 'henk', naam: 'Opa Henk', niveau: 'Makkelijk',
     omschrijving: 'Rustig tempo. Snapt niks van effectballen.',
-    batSnelheid: 230, reactie: 0.35, fout: 72,
+    batSnelheid: 230, reactie: 0.35, fout: 78,
     zietEffect: false, mikt: false, startSnelheid: 380, maxSnelheid: 620
   },
   {
     id: 'sem', naam: 'Buurjongen Sem', niveau: 'Gemiddeld',
     omschrijving: 'Snel op zijn voeten, maar wel slordig.',
-    batSnelheid: 340, reactie: 0.22, fout: 58,
+    batSnelheid: 340, reactie: 0.22, fout: 64,
     zietEffect: true, mikt: false, startSnelheid: 440, maxSnelheid: 780
   },
   {
     id: 'ria', naam: 'Trainer Ria', niveau: 'Moeilijk',
     omschrijving: 'Speelt altijd naar de hoek waar jij niet staat.',
-    batSnelheid: 430, reactie: 0.12, fout: 40,
+    batSnelheid: 430, reactie: 0.12, fout: 34,
     zietEffect: true, mikt: true, startSnelheid: 500, maxSnelheid: 920
   }
 ];
