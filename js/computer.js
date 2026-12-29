@@ -5,24 +5,38 @@
 // fout       = hoeveel pixels hij er maximaal naast kan zitten
 // zietEffect = houdt rekening met kromme ballen
 // mikt       = speelt expres naar de kant waar jij niet staat
+// kleuren    = het uiterlijk van de pagina en de tafel; met een 'ruit'-kleur
+//              krijgt de tafel een schaakbordpatroon
 const TEGENSTANDERS = [
   {
-    id: 'henk', naam: 'Opa Henk', niveau: 'Makkelijk',
-    omschrijving: 'Rustig tempo. Snapt niks van effectballen.',
+    id: 'goldfish', naam: 'The Goldfish', niveau: 'Makkelijk',
+    omschrijving: 'Zwemt rustig rond en vergeet dat ballen krom kunnen gaan.',
     batSnelheid: 230, reactie: 0.35, fout: 78,
-    zietEffect: false, mikt: false, startSnelheid: 380, maxSnelheid: 620
+    zietEffect: false, mikt: false, startSnelheid: 380, maxSnelheid: 620,
+    kleuren: {
+      vloer: '#ffcf33', accent: '#b93a08', tafel: '#0b7a75', ruit: null,
+      net: '#064a47', bal: '#ffffff', speler: '#ff7a2f', computer: '#ffcf33'
+    }
   },
   {
-    id: 'sem', naam: 'Buurjongen Sem', niveau: 'Gemiddeld',
-    omschrijving: 'Snel op zijn voeten, maar wel slordig.',
+    id: 'shark', naam: 'The Shark', niveau: 'Gemiddeld',
+    omschrijving: 'Snel en fel, maar hapt er ook vaak naast.',
     batSnelheid: 340, reactie: 0.22, fout: 64,
-    zietEffect: true, mikt: false, startSnelheid: 440, maxSnelheid: 780
+    zietEffect: true, mikt: false, startSnelheid: 440, maxSnelheid: 780,
+    kleuren: {
+      vloer: '#8db4c7', accent: '#a80f2b', tafel: '#14303f', ruit: null,
+      net: '#081a24', bal: '#ffe45c', speler: '#ff5964', computer: '#b9c9d1'
+    }
   },
   {
-    id: 'ria', naam: 'Trainer Ria', niveau: 'Moeilijk',
-    omschrijving: 'Speelt altijd naar de hoek waar jij niet staat.',
+    id: 'stockfish', naam: 'The Stockfish', niveau: 'Moeilijk',
+    omschrijving: 'Denkt vooruit en mikt op de hoek waar jij niet staat.',
     batSnelheid: 430, reactie: 0.12, fout: 34,
-    zietEffect: true, mikt: true, startSnelheid: 500, maxSnelheid: 920
+    zietEffect: true, mikt: true, startSnelheid: 500, maxSnelheid: 920,
+    kleuren: {
+      vloer: '#b7cf8a', accent: '#5b2a86', tafel: '#4c7038', ruit: '#5a8044',
+      net: '#2a4220', bal: '#ffffff', speler: '#c79bf2', computer: '#1c1c1c'
+    }
   }
 ];
 

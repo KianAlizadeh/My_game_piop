@@ -1,10 +1,17 @@
 // AI-gebruik: dit bestand is geschreven met hulp van Claude (zie ai-bronnen/).
 // Tekent de tafel, de batjes en de bal op het canvas.
 
-const KLEUR = {
-  tafel: '#22567a', lijn: '#f2efe6', bal: '#f6a623',
-  speler: '#b8322a', computer: '#23211f', hout: '#c89a62'
-};
+// De andere kleuren horen bij de tegenstander, zie js/computer.js.
+const LIJN_KLEUR = '#ffffff';
+const HOUT_KLEUR = '#d8a86a';
+const VAK = 50;                 // grootte van een vakje op het schaakbord
+
+// Zet de kleuren van een tegenstander op de pagina, via CSS-variabelen.
+function kleurPagina(kleuren) {
+  const stijl = document.documentElement.style;
+  stijl.setProperty('--vloer', kleuren.vloer);
+  stijl.setProperty('--accent', kleuren.accent);
+}
 
 // Maakt het canvas scherp op schermen met veel pixels.
 function maakCanvasKlaar(canvas) {
@@ -16,12 +23,23 @@ function maakCanvasKlaar(canvas) {
   return ctx;
 }
 
-function tekenTafel(ctx) {
-  const { breedte, hoogte } = TAFEL;
-  ctx.fillStyle = KLEUR.tafel;
-  ctx.fillRect(0, 0, breedte, hoogte);
+// Kleurt om en om een vakje, zoals op een schaakbord.
+function tekenSchaakbord(ctx, kleur) {
+  ctx.fillStyle = kleur;
+  for (let rij = 0; rij * VAK < TAFEL.hoogte; rij++) {
+    for (let kolom = rij % 2; kolom * VAK < TAFEL.breedte; kolom += 2) {
+      ctx.fillRect(kolom * VAK, rij * VAK, VAK, VAK);
+    }
+  }
+}
 
-  ctx.strokeStyle = KLEUR.lijn;
+function tekenTafel(ctx, kleuren) {
+  const { breedte, hoogte } = TAFEL;
+  ctx.fillStyle = kleuren.tafel;
+  ctx.fillRect(0, 0, breedte, hoogte);
+  if (kleuren.ruit) tekenSchaakbord(ctx, kleuren.ruit);
+
+  ctx.strokeStyle = LIJN_KLEUR;
   ctx.lineWidth = 6;
   ctx.strokeRect(3, 3, breedte - 6, hoogte - 6);
   ctx.lineWidth = 2;
@@ -31,9 +49,9 @@ function tekenTafel(ctx) {
   ctx.stroke();
 
   // Het net: een donkere strook met een touwtje om de 10 pixels.
-  ctx.fillStyle = '#173a52';
+  ctx.fillStyle = kleuren.net;
   ctx.fillRect(breedte / 2 - 4, 0, 8, hoogte);
-  ctx.fillStyle = KLEUR.lijn;
+  ctx.fillStyle = LIJN_KLEUR;
   for (let y = 5; y < hoogte; y += 10) {
     ctx.fillRect(breedte / 2 - 4, y, 8, 1);
   }
@@ -44,7 +62,7 @@ function tekenBatje(ctx, batje, kleur) {
   const links = batje.x - batje.breedte / 2;
   const boven = batje.y - batje.hoogte / 2;
   const helft = batje.breedte / 2;
-  ctx.fillStyle = KLEUR.hout;
+  ctx.fillStyle = HOUT_KLEUR;
   ctx.fillRect(links, boven, batje.breedte, batje.hoogte);
   ctx.fillStyle = kleur;
   ctx.fillRect(batje.richting > 0 ? batje.x : links, boven, helft, batje.hoogte);
@@ -52,8 +70,8 @@ function tekenBatje(ctx, batje, kleur) {
 
 // Tekent de bal met een spoor van zijn vorige plekken.
 // Bij een effectbal zie je het spoor krom lopen.
-function tekenBal(ctx, bal, spoor) {
-  ctx.fillStyle = KLEUR.bal;
+function tekenBal(ctx, bal, spoor, kleur) {
+  ctx.fillStyle = kleur;
   for (let i = 0; i < spoor.length; i++) {
     const deel = (i + 1) / spoor.length;
     ctx.globalAlpha = deel * 0.3;
@@ -70,8 +88,9 @@ function tekenCirkel(ctx, x, y, straal) {
 }
 
 function tekenSpel(ctx, spel) {
-  tekenTafel(ctx);
-  tekenBatje(ctx, spel.speler, KLEUR.speler);
-  tekenBatje(ctx, spel.computer, KLEUR.computer);
-  tekenBal(ctx, spel.bal, spel.spoor);
+  const { kleuren } = spel.tegenstander;
+  tekenTafel(ctx, kleuren);
+  tekenBatje(ctx, spel.speler, kleuren.speler);
+  tekenBatje(ctx, spel.computer, kleuren.computer);
+  tekenBal(ctx, spel.bal, spel.spoor, kleuren.bal);
 }

@@ -1,12 +1,12 @@
 /* AI-gebruik: deze opmaak is geschreven met hulp van Claude (zie ai-bronnen/). */
 
 :root {
-  --vloer: #ddd5c4;
-  --papier: #faf7ef;
-  --inkt: #23211f;
-  --grijs: #5f5a52;
-  --blauw: #22567a;
-  --rood: #b8322a;
+  /* vloer en accent worden door js/tekenen.js aangepast per tegenstander */
+  --vloer: #ffcf33;
+  --accent: #b93a08;
+  --papier: #ffffff;
+  --inkt: #111111;
+  --grijs: #4d4d4d;
 }
 
 * { box-sizing: border-box; }
@@ -18,19 +18,28 @@ body {
   min-height: 100vh;
   background: var(--vloer);
   color: var(--inkt);
-  font: 17px/1.5 "Trebuchet MS", Verdana, sans-serif;
+  font: 17px/1.5 Verdana, Geneva, sans-serif;
 }
 
-h1 { margin: 0; font-size: 2.1rem; line-height: 1.2; color: var(--blauw); }
+/* De titel is een gekleurde balk over de volle breedte van het vel */
+h1 {
+  margin: -32px -36px 22px;
+  padding: 16px 36px;
+  border-bottom: 4px solid var(--inkt);
+  background: var(--accent);
+  color: #fff;
+  font: 2.5rem/1.2 Impact, "Arial Narrow", sans-serif;
+  letter-spacing: .02em;
+}
 h2 { margin: 1.4rem 0 .4rem; font-size: 1.15rem; }
 
 /* Menu, uitleg en uitslagen */
 .scherm {
   max-width: 620px;
-  margin: 0 auto;
+  margin: 28px auto;
   padding: 32px 36px;
   background: var(--papier);
-  border-top: 8px solid var(--blauw);
+  border: 4px solid var(--inkt);
 }
 
 .intro { margin: .2rem 0 1.4rem; color: var(--grijs); }
@@ -53,7 +62,7 @@ input[type="radio"], input[type="checkbox"] {
   width: 18px;
   height: 18px;
   margin: 0;
-  accent-color: var(--rood);
+  accent-color: var(--accent);
 }
 
 .tegenstander {
@@ -62,12 +71,13 @@ input[type="radio"], input[type="checkbox"] {
   gap: 0 12px;
   align-items: center;
   padding: 10px 12px;
-  border-bottom: 1px solid #cfc7b6;
+  border-bottom: 1px solid var(--inkt);
   cursor: pointer;
 }
-.tegenstander:first-child { border-top: 1px solid #cfc7b6; }
-.tegenstander:hover { background: #f0eadb; }
-.tegenstander:has(:checked) { background: #e3ebef; }
+.tegenstander:first-child { border-top: 1px solid var(--inkt); }
+.tegenstander:hover { background: #eeeeee; }
+.tegenstander:has(:checked) { background: var(--vloer); }
+.tegenstander:has(:checked) small { color: var(--inkt); }
 .tegenstander strong { display: block; }
 .tegenstander small { font-size: .9rem; color: var(--grijs); }
 .niveau { font-size: .9rem; }
@@ -82,20 +92,20 @@ button {
   min-height: 44px;
   padding: 8px 18px;
   border: 2px solid var(--inkt);
-  border-radius: 3px;
+  border-radius: 0;
   background: #fff;
   color: var(--inkt);
   font: inherit;
   cursor: pointer;
 }
-button:hover { background: #ece5d5; }
-.hoofdknop { border-color: var(--rood); background: var(--rood); color: #fff; font-weight: bold; }
-.hoofdknop:hover { background: #972620; }
+button:hover { background: var(--inkt); color: #fff; }
+.hoofdknop { background: var(--accent); color: #fff; font-weight: bold; }
+.hoofdknop:hover { background: var(--inkt); }
 
-:focus-visible { outline: 3px solid #e08a00; outline-offset: 2px; }
+:focus-visible { outline: 3px solid #0057ff; outline-offset: 2px; }
 
 table { width: 100%; border-collapse: collapse; }
-th, td { padding: 7px 10px 7px 0; border-bottom: 1px solid #cfc7b6; text-align: left; vertical-align: top; }
+th, td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--inkt); text-align: left; vertical-align: top; }
 kbd { padding: 1px 6px; border: 1px solid var(--grijs); background: #fff; font: inherit; font-size: .9em; }
 #uitslagen { max-width: 720px; }
 #uitslagen-tabel { margin-top: 1rem; }
@@ -113,7 +123,7 @@ kbd { padding: 1px 6px; border: 1px solid var(--grijs); background: #fff; font: 
 
 .scorebord { display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 12px; }
 .naam { flex: 1; min-width: 0; font-weight: bold; overflow-wrap: anywhere; }
-#naam-speler { padding-right: 8px; color: var(--rood); text-align: right; }
+#naam-speler { padding-right: 8px; text-align: right; }
 #naam-computer { padding-left: 8px; }
 
 /* Omklapkaartjes, zoals op een echt telbord */
@@ -121,15 +131,16 @@ kbd { padding: 1px 6px; border: 1px solid var(--grijs); background: #fff; font: 
   position: relative;
   width: 72px;
   border: 2px solid var(--inkt);
-  background: #fff;
-  font: bold 46px/64px Arial, sans-serif;
+  background: var(--inkt);
+  color: #fff;
+  font: 46px/64px Impact, Arial, sans-serif;
   text-align: center;
 }
 .kaart::after {
   content: "";
   position: absolute;
   inset: 50% 0 auto;
-  border-top: 1px solid rgb(0 0 0 / .25);
+  border-top: 1px solid rgb(255 255 255 / .3);
 }
 
 .tafel { position: relative; }
@@ -143,7 +154,7 @@ kbd { padding: 1px 6px; border: 1px solid var(--grijs); background: #fff; font: 
   place-items: center;
   background: rgb(20 30 38 / .55);
 }
-.venster-inhoud { max-width: 94%; padding: 18px 26px 22px; background: var(--papier); }
+.venster-inhoud { max-width: 94%; padding: 18px 26px 22px; border: 4px solid var(--inkt); background: var(--papier); }
 .venster-inhoud h2 { margin: 0; font-size: 1.5rem; }
 .venster-inhoud p { margin: .2rem 0 0; }
 .venster-inhoud .knoppen { margin-top: 1rem; }
@@ -151,7 +162,8 @@ kbd { padding: 1px 6px; border: 1px solid var(--grijs); background: #fff; font: 
 .onderbalk { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 60px; }
 
 @media (max-width: 560px) {
-  .scherm { padding: 22px 16px; }
+  .scherm { margin: 0; padding: 22px 16px; }
+  h1 { margin: -22px -16px 18px; padding: 12px 16px; font-size: 2rem; }
   .kaart { width: 52px; font-size: 32px; line-height: 46px; }
   /* Op een klein scherm is de tafel te laag voor het venster. */
   #venster { position: fixed; }

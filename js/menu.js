@@ -73,6 +73,12 @@ function herstelInstellingen() {
   if (typeof bewaard.naam === 'string') velden.naam.value = bewaard.naam.slice(0, 14);
   if ([5, 11, 21].includes(bewaard.doel)) velden.doel.value = String(bewaard.doel);
   velden.geluid.checked = bewaard.geluid !== false;
+  toonKleurenVanKeuze();
+}
+
+// De pagina krijgt meteen de kleuren van de tegenstander die je aanklikt.
+function toonKleurenVanKeuze() {
+  kleurPagina(zoekTegenstander(leesFormulier().tegenstander).kleuren);
 }
 
 /* ---------- Wedstrijd ---------- */
@@ -216,6 +222,7 @@ element('instellingen').addEventListener('submit', (event) => {
   event.preventDefault();
   startWedstrijd();
 });
+element('tegenstanders').addEventListener('change', toonKleurenVanKeuze);
 element('naar-uitleg').addEventListener('click', () => toonScherm('uitleg'));
 element('naar-uitslagen').addEventListener('click', toonUitslagen);
 element('wis-uitslagen').addEventListener('click', () => {
