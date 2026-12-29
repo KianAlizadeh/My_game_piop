@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!-- AI-gebruik: deze pagina is geschreven met hulp van Claude (zie ai-bronnen/). -->
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kantinepingpong</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <main id="menu" class="scherm">
+    <h1>Kantinepingpong</h1>
+    <p class="intro">Eén tafel, drie tegenstanders. Wie versla jij?</p>
+
+    <form id="instellingen">
+      <label for="naam">Jouw naam</label>
+      <input id="naam" type="text" maxlength="14" autocomplete="off" placeholder="Speler">
+
+      <fieldset>
+        <legend>Tegen wie speel je?</legend>
+        <div id="tegenstanders"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Spelen tot</legend>
+        <div class="rij">
+          <label><input type="radio" name="doel" value="5"> 5 punten</label>
+          <label><input type="radio" name="doel" value="11" checked> 11 punten</label>
+          <label><input type="radio" name="doel" value="21"> 21 punten</label>
+        </div>
+      </fieldset>
+
+      <label class="vinkje"><input id="geluid" type="checkbox" checked> Geluid aan</label>
+
+      <div class="knoppen">
+        <button type="submit" class="hoofdknop">Spelen</button>
+        <button type="button" id="naar-uitleg">Uitleg</button>
+        <button type="button" id="naar-uitslagen">Uitslagen</button>
+      </div>
+    </form>
+  </main>
+
+  <main id="uitleg" class="scherm" hidden>
+    <h1>Uitleg</h1>
+    <h2>Besturing</h2>
+    <table>
+      <tr><th scope="row">Batje bewegen</th><td>Muis, vinger, pijltjes of <kbd>W</kbd> en <kbd>S</kbd></td></tr>
+      <tr><th scope="row">Opslaan</th><td><kbd>Spatie</kbd> of klikken</td></tr>
+      <tr><th scope="row">Pauze</th><td><kbd>P</kbd> of <kbd>Esc</kbd></td></tr>
+    </table>
+    <h2>Regels</h2>
+    <ul>
+      <li>Mis je de bal, dan krijgt de ander een punt.</li>
+      <li>Om de twee punten wisselt de opslag.</li>
+      <li>Je wint pas met twee punten verschil. Bij 10-10 speel je dus door.</li>
+    </ul>
+    <h2>Tip</h2>
+    <p>Beweeg je batje terwijl je de bal raakt. Dan krijgt de bal effect en vliegt hij
+       met een bocht. Raak je hem met de rand, dan gaat hij schuin weg.</p>
+    <div class="knoppen"><button type="button" class="terug">Terug naar menu</button></div>
+  </main>
+
+  <main id="uitslagen" class="scherm" hidden>
+    <h1>Uitslagen</h1>
+    <p id="geen-uitslagen">Je hebt nog geen wedstrijd uitgespeeld.</p>
+    <table id="uitslagen-tabel">
+      <thead><tr><th>Datum</th><th>Speler</th><th>Tegen</th><th>Stand</th><th>Langste rally</th></tr></thead>
+      <tbody id="uitslagen-lijst"></tbody>
+    </table>
+    <div class="knoppen">
+      <button type="button" class="terug">Terug naar menu</button>
+      <button type="button" id="wis-uitslagen">Lijst wissen</button>
+    </div>
+  </main>
+
+  <main id="wedstrijd" hidden>
+    <header class="scorebord">
+      <span id="naam-speler" class="naam"></span>
+      <span id="score-speler" class="kaart">0</span>
+      <span id="score-computer" class="kaart">0</span>
+      <span id="naam-computer" class="naam"></span>
+    </header>
+    <div class="tafel">
+      <canvas id="canvas" tabindex="0" aria-label="Pingpongtafel"></canvas>
+      <div id="venster" role="dialog" aria-modal="true" aria-labelledby="venster-titel" hidden>
+        <div class="venster-inhoud">
+          <h2 id="venster-titel"></h2>
+          <p id="venster-tekst"></p>
+          <div class="knoppen">
+            <button type="button" id="verder" class="hoofdknop">Verder</button>
+            <button type="button" id="opnieuw">Opnieuw beginnen</button>
+            <button type="button" id="stoppen">Naar menu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="onderbalk">
+      <span id="melding" aria-live="polite"></span>
+      <button type="button" id="pauze">Pauze</button>
+    </footer>
+  </main>
+
+  <script src="js/regels.js"></script>
+  <script src="js/bal.js"></script>
+  <script src="js/computer.js"></script>
+  <script src="js/tekenen.js"></script>
+  <script src="js/geluid.js"></script>
+  <script src="js/opslag.js"></script>
+  <script src="js/spel.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>
