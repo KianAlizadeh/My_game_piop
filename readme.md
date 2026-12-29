@@ -1,4 +1,4 @@
-# Kantinepingpong
+# Ping pong
 
 Praktische opdracht JavaScript.
 
@@ -7,56 +7,49 @@ Praktische opdracht JavaScript.
 - [naam 1 invullen]
 - [naam 2 invullen]
 
-## Het programma
+## Het spel
 
-Een pingpongspel in de browser. Je speelt tegen een van de drie computertegenstanders
-en kiest zelf of je tot 5, 11 of 21 punten speelt.
+Je speelt ping pong tegen de computer. Je kunt kiezen uit drie tegenstanders:
+The Goldfish (makkelijk), The Shark (gemiddeld) en The Stockfish (moeilijk).
+Je speelt tot 5, 11 of 21 punten.
 
-**Starten:** open `index.html` in een browser. Je hoeft niets te installeren.
-
-**Besturing**
+Open `index.html` in een browser om te spelen.
 
 | Actie | Toets |
 | --- | --- |
-| Batje bewegen | muis, vinger, pijltjes of W en S |
-| Opslaan | spatie of klikken |
+| Bewegen | muis, vinger, pijltjes of W en S |
+| Serveren | spatie of klikken |
 | Pauze | P of Esc |
 
-**Wat zit erin**
-
-- De regels van tafeltennis: om de twee punten wisselen van opslag en winnen met twee punten verschil.
-- Effect: beweeg je batje tijdens het raken en de bal vliegt met een bocht.
-- The Goldfish houdt geen rekening met effect. The Stockfish mikt op de hoek waar je niet staat.
-- Elke tegenstander heeft eigen kleuren. The Stockfish is ook een schaakprogramma, dus zijn tafel is een schaakbord.
-- De laatste tien uitslagen worden bewaard in de browser.
+Als je je batje beweegt terwijl je de bal raakt, maakt de bal een bocht.
+De laatste tien uitslagen worden bewaard.
 
 ## De code
 
-| Bestand | Wat het doet |
+| Bestand | Wat staat erin |
 | --- | --- |
 | `js/regels.js` | wie wint en wie serveert |
-| `js/bal.js` | bewegen, stuiteren, raken en effect |
-| `js/computer.js` | de tegenstanders en hoe ze denken |
-| `js/tekenen.js` | tekenen op het canvas |
-| `js/geluid.js` | tikjes voor de bal |
-| `js/opslag.js` | instellingen en uitslagen bewaren |
-| `js/spel.js` | het verloop van een wedstrijd |
-| `js/menu.js` | schermen, knoppen, toetsen en de spel-lus |
+| `js/bal.js` | de bal |
+| `js/computer.js` | de tegenstanders |
+| `js/tekenen.js` | het tekenen van de tafel |
+| `js/geluid.js` | het geluid |
+| `js/opslag.js` | het bewaren van uitslagen |
+| `js/spel.js` | de wedstrijd |
+| `js/menu.js` | het menu en de knoppen |
 
-**Waar staan de verplichte onderdelen?**
+Wat moest erin zitten:
 
-- Functies: in elk bestand, bijvoorbeeld `bepaalWinnaar`, `voorspelHoogte` en `slaBal`.
-- For-loop: `zoekTegenstander` in `js/computer.js`, en het net, het schaakbord en het balspoor in `js/tekenen.js`.
-- While-loop: `voorspelHoogte` in `js/computer.js` speelt de baan van de bal alvast af tot hij bij het batje is.
-- List: `TEGENSTANDERS` in `js/computer.js`, het balspoor in `js/spel.js` en de uitslagen in `js/opslag.js`.
+- Functies: bijvoorbeeld `bepaalWinnaar`, `voorspelHoogte` en `slaBal`.
+- For-loop: `zoekTegenstander` in `js/computer.js`.
+- While-loop: `voorspelHoogte` in `js/computer.js`.
+- List: `TEGENSTANDERS` in `js/computer.js`.
 
 ## AI-gebruik
 
-De code, de opmaak en de tekst van deze readme zijn gemaakt met Claude (Claude Code).
-Bovenaan elk bestand staat een comment die dat aangeeft. De prompts staan in
-[`ai-bronnen/ai-gesprek.pdf`](ai-bronnen/ai-gesprek.pdf).
+De code en deze readme zijn gemaakt met AI (Claude). Dat staat ook bovenaan elk bestand.
+Alle vragen en antwoorden staan in [`ai-bronnen/ai-gesprek.pdf`](ai-bronnen/ai-gesprek.pdf).
 
-[Aanvullen: wat hebben jullie zelf bedacht, aangepast of toegevoegd?]
+[Aanvullen: wat hebben jullie zelf bedacht of aangepast?]
 
 ## Reflectie
 
