@@ -1,5 +1,5 @@
-// AI-gebruik: dit bestand is geschreven met hulp van Claude (zie ai-bronnen/).
-// De computertegenstanders: wie ze zijn en hoe ze nadenken.
+// Gemaakt met AI (Claude), zie de map ai-bronnen.
+// De tegenstanders en hoe ze spelen.
 
 // reactie    = seconden voordat hij op jouw slag reageert
 // fout       = hoeveel pixels hij er maximaal naast kan zitten
@@ -10,7 +10,6 @@
 const TEGENSTANDERS = [
   {
     id: 'goldfish', naam: 'The Goldfish', niveau: 'Makkelijk',
-    omschrijving: 'Zwemt rustig rond en vergeet dat ballen krom kunnen gaan.',
     batSnelheid: 230, reactie: 0.35, fout: 78,
     zietEffect: false, mikt: false, startSnelheid: 380, maxSnelheid: 620,
     kleuren: {
@@ -20,7 +19,6 @@ const TEGENSTANDERS = [
   },
   {
     id: 'shark', naam: 'The Shark', niveau: 'Gemiddeld',
-    omschrijving: 'Snel en fel, maar hapt er ook vaak naast.',
     batSnelheid: 340, reactie: 0.22, fout: 64,
     zietEffect: true, mikt: false, startSnelheid: 440, maxSnelheid: 780,
     kleuren: {
@@ -30,7 +28,6 @@ const TEGENSTANDERS = [
   },
   {
     id: 'stockfish', naam: 'The Stockfish', niveau: 'Moeilijk',
-    omschrijving: 'Denkt vooruit en mikt op de hoek waar jij niet staat.',
     batSnelheid: 430, reactie: 0.12, fout: 34,
     zietEffect: true, mikt: true, startSnelheid: 500, maxSnelheid: 920,
     kleuren: {

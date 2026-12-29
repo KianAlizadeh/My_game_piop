@@ -1,4 +1,4 @@
-// AI-gebruik: dit bestand is geschreven met hulp van Claude (zie ai-bronnen/).
+// Gemaakt met AI (Claude), zie de map ai-bronnen.
 // Korte tikjes voor de bal, gemaakt met de Web Audio API (geen geluidsbestanden).
 
 let audio = null;

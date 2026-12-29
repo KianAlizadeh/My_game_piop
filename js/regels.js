@@ -1,4 +1,4 @@
-// AI-gebruik: dit bestand is geschreven met hulp van Claude (zie ai-bronnen/).
+// Gemaakt met AI (Claude), zie de map ai-bronnen.
 // Spelregels van tafeltennis. Hier staat alleen rekenwerk, niets over het scherm.
 
 // Geeft 'speler' of 'computer' terug als iemand gewonnen heeft, anders null.

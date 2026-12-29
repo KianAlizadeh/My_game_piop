@@ -1,4 +1,4 @@
-// AI-gebruik: dit bestand is geschreven met hulp van Claude (zie ai-bronnen/).
+// Gemaakt met AI (Claude), zie de map ai-bronnen.
 // Koppelt de pagina aan het spel: schermen, knoppen, toetsen en de spel-lus.
 
 const element = (id) => document.getElementById(id);
@@ -30,7 +30,7 @@ function vulTegenstanders(gekozenId) {
     label.className = 'tegenstander';
     label.innerHTML = `
       <input type="radio" name="tegenstander" value="${tegenstander.id}">
-      <span><strong>${tegenstander.naam}</strong><small>${tegenstander.omschrijving}</small></span>
+      <strong>${tegenstander.naam}</strong>
       <span class="niveau">${tegenstander.niveau}</span>`;
     label.querySelector('input').checked = tegenstander.id === gekozenId;
     element('tegenstanders').append(label);
@@ -122,7 +122,7 @@ function toonVenster(titel, tekst, kanVerder) {
   element('venster-titel').textContent = titel;
   element('venster-tekst').textContent = tekst;
   element('verder').hidden = !kanVerder;
-  element('opnieuw').textContent = kanVerder ? 'Opnieuw beginnen' : 'Revanche';
+  element('opnieuw').textContent = kanVerder ? 'Opnieuw' : 'Nog een keer';
   element('venster').hidden = false;
   element(kanVerder ? 'verder' : 'opnieuw').focus();
 }
@@ -137,8 +137,8 @@ function rondAf() {
   const seconden = Math.round(spel.speeltijd);
   const tijd = `${Math.floor(seconden / 60)}:${String(seconden % 60).padStart(2, '0')}`;
   toonVenster(
-    spel.winnaar === 'speler' ? 'Gewonnen!' : `${naam} wint`,
-    `Eindstand ${stand}. Langste rally: ${spel.langsteRally}${spel.langsteRally === 1 ? ' slag' : ' slagen'}. Speeltijd: ${tijd}.`,
+    spel.winnaar === 'speler' ? 'Je hebt gewonnen!' : `${naam} heeft gewonnen`,
+    `Het is ${stand} geworden. Langste rally: ${spel.langsteRally}${spel.langsteRally === 1 ? ' slag' : ' slagen'}. Speeltijd: ${tijd}.`,
     false
   );
 }
@@ -154,8 +154,8 @@ function werkSchermBij() {
   let melding = '';
   if (spel.fase === 'opslag') {
     melding = spel.serveerder === 'speler'
-      ? 'Jouw opslag: druk op spatie of klik'
-      : `Opslag van ${spel.tegenstander.naam}`;
+      ? 'Jij serveert: druk op spatie of klik'
+      : `${spel.tegenstander.naam} serveert`;
   }
   zetTekst('melding', melding);
 }
@@ -226,7 +226,7 @@ element('tegenstanders').addEventListener('change', toonKleurenVanKeuze);
 element('naar-uitleg').addEventListener('click', () => toonScherm('uitleg'));
 element('naar-uitslagen').addEventListener('click', toonUitslagen);
 element('wis-uitslagen').addEventListener('click', () => {
-  if (!confirm('Weet je zeker dat je alle uitslagen wilt wissen?')) return;
+  if (!confirm('Alle uitslagen wissen?')) return;
   schrijfOpslag('uitslagen', []);
   toonUitslagen();
 });

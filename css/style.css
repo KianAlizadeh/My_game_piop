@@ -1,4 +1,4 @@
-/* AI-gebruik: deze opmaak is geschreven met hulp van Claude (zie ai-bronnen/). */
+/* Gemaakt met AI (Claude), zie de map ai-bronnen. */
 
 :root {
   /* vloer en accent worden door js/tekenen.js aangepast per tegenstander */
@@ -42,8 +42,6 @@ h2 { margin: 1.4rem 0 .4rem; font-size: 1.15rem; }
   border: 4px solid var(--inkt);
 }
 
-.intro { margin: .2rem 0 1.4rem; color: var(--grijs); }
-
 #instellingen > label:first-child { display: block; font-weight: bold; }
 
 input[type="text"] {
@@ -77,9 +75,6 @@ input[type="radio"], input[type="checkbox"] {
 .tegenstander:first-child { border-top: 1px solid var(--inkt); }
 .tegenstander:hover { background: #eeeeee; }
 .tegenstander:has(:checked) { background: var(--vloer); }
-.tegenstander:has(:checked) small { color: var(--inkt); }
-.tegenstander strong { display: block; }
-.tegenstander small { font-size: .9rem; color: var(--grijs); }
 .niveau { font-size: .9rem; }
 
 .rij { display: flex; flex-wrap: wrap; gap: 6px 24px; }

@@ -1,4 +1,4 @@
-// AI-gebruik: dit bestand is geschreven met hulp van Claude (zie ai-bronnen/).
+// Gemaakt met AI (Claude), zie de map ai-bronnen.
 // Eén wedstrijd: de stand, de besturing van de batjes en de spel-lus.
 
 const STAP = 1 / 120;           // het spel rekent altijd in even grote stapjes
